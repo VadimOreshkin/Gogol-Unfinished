@@ -1,0 +1,114 @@
+{% extends 'stories/base.html' %}
+
+{% block title %}
+Неизвестный Гоголь. «Рим», «Гетьман» и многое другое
+{% endblock %}
+
+{% block content %}
+
+<main class="main-container">
+
+    <section class="intro">
+
+        <span class="eyebrow">
+            Литературное наследие · XIX век
+        </span>
+
+        <h1>За пределами известного</h1>
+
+        <h2 class="author">
+            Малоизвестные произведения Н. В. Гоголя
+        </h2>
+
+        <div class="intro-description">
+
+            <p>
+                Николай Васильевич Гоголь — это не только
+                «Мёртвые души», «Ревизор» и «Шинель».
+                За пределами его самых известных произведений
+                скрывается целый литературный мир: незавершённые
+                повести, небольшие рассказы, черновые наброски
+                и замыслы, которым так и не суждено было
+                обрести окончательную форму.
+            </p>
+
+            <p>
+                Эта электронная библиотека посвящена малоизвестным
+                страницам творчества писателя.
+                Откройте для себя другого Гоголя.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="library">
+
+        <div class="library-heading">
+
+            <h2>Коллекция произведений</h2>
+
+            <span class="library-count">
+                В коллекции: {{ stories|length }}
+            </span>
+
+        </div>
+
+        <div class="stories-grid">
+
+            {% for story in stories %}
+
+                <article class="story-card">
+
+                    <a class="cover-link"
+                       href="{% url 'story_detail' story.slug %}">
+
+                        {% if story.cover %}
+
+                            <img src="{{ story.cover.url }}"
+                                 alt="{{ story.title }}"
+                                 loading="lazy">
+
+                        {% else %}
+
+                            <div class="cover-placeholder">
+                                {{ story.title }}
+                            </div>
+
+                        {% endif %}
+
+                    </a>
+
+                    <div class="card-content">
+
+                        <span class="card-author">
+                            Н. В. Гоголь
+                        </span>
+
+                        <h3>{{ story.title }}</h3>
+
+                        <a class="read-button"
+                           href="{% url 'story_detail' story.slug %}">
+                            Читать
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <p class="empty-message">
+                    Произведения пока не добавлены.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

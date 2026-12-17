@@ -1,0 +1,22 @@
+# Environment variables
+.env
+
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# PyCharm
+.idea/
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+
+# Operating system
+.DS_Store
+Thumbs.db

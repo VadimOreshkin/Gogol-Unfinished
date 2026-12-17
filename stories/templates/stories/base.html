@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Неизвестный Гоголь{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'stories/css/style.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <header class="site-header">
+
+        <a class="brand" href="{% url 'home' %}">
+            НЕИЗВЕСТНЫЙ ГОГОЛЬ
+        </a>
+
+        <div class="header-right">
+
+            <span class="header-label">
+                Электронная библиотека
+            </span>
+
+            {% if user.is_authenticated and user.is_superuser %}
+                <a class="admin-button" href="{% url 'admin:index' %}">
+                    Админ-панель ↗
+                </a>
+            {% endif %}
+
+        </div>
+
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer class="site-footer">
+
+        <p>Николай Васильевич Гоголь · 1809–1852</p>
+
+        <span>
+            «Неизвестный Гоголь» — независимый литературный проект
+        </span>
+
+    </footer>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

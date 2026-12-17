@@ -1,0 +1,78 @@
+{% extends 'stories/base.html' %}
+{% load static %}
+{% block title %}
+{{ story.title }} — Неизвестный Гоголь
+{% endblock %}
+
+{% block content %}
+
+<main class="reader-container">
+
+<nav class="reader-navigation">
+    <a class="back-link" href="{% url 'home' %}">
+        ← Вернуться в библиотеку
+    </a>
+
+    <div class="reader-controls">
+        <button type="button" id="font-decrease">А−</button>
+        <button type="button" id="font-increase">А+</button>
+        <button type="button" id="bookmark-go">
+        К закладке
+        </button>
+    </div>
+</nav>
+
+    <section class="reader-intro">
+
+        {% if story.cover %}
+            <img class="reader-cover"
+                 src="{{ story.cover.url }}"
+                 alt="{{ story.title }}">
+        {% endif %}
+
+        <div class="reader-info">
+
+            <span class="reader-author">
+                Николай Васильевич Гоголь
+            </span>
+
+            <h1 class="reader-title">
+                {{ story.title }}
+            </h1>
+
+            <div class="reader-description">
+
+                <h2>О произведении</h2>
+
+                {{ story.description|linebreaks }}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <hr class="reader-divider">
+
+    <article class="reader-text" data-slug="{{ story.slug }}">
+
+        {{ story.content|linebreaks }}
+
+    </article>
+
+    <div class="reader-end">
+
+        <hr class="reader-divider">
+
+        <a class="reader-return" href="{% url 'home' %}">
+            Вернуться в библиотеку
+        </a>
+
+    </div>
+
+</main>
+
+{% endblock %}
+{% block scripts %}
+    <script src="{% static 'stories/js/reader.js' %}"></script>
+{% endblock %}
